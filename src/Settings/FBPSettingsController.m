@@ -933,10 +933,8 @@ static NSArray *FBPNotifyDiagnosticSections(void) {
     NSMutableArray *actions = [NSMutableArray arrayWithObject:
         FBPActionRow(kActionNotifyExport, FBPL(@"row.notifyexport.title"),
                      FBPL(@"row.notifyexport.desc"), @"square.and.arrow.up", NO)];
-    // Deliberately not localized: a diagnostic build is ours, and a string
-    // nobody outside this room reads does not belong in seventeen catalogs.
-    [actions addObject:FBPActionRow(kActionNotifyTest, @"Send Test Notification",
-                                    @"Posts one through the app's own notification centre.",
+    [actions addObject:FBPActionRow(kActionNotifyTest, FBPL(@"row.notifytest.title"),
+                                    FBPL(@"row.notifytest.desc"),
                                     @"bell.badge.fill", NO)];
     return @[
         FBPSection(nil, rows),

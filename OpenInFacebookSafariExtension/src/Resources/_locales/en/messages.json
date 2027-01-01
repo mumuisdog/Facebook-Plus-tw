@@ -6,5 +6,13 @@
   "extension_description": {
     "message": "Reopens Facebook links from Safari in the sideloaded Facebook app.",
     "description": "The extension description."
+  },
+  "popup_title": {
+    "message": "Open in Facebook",
+    "description": "The heading shown in the extension's popup."
+  },
+  "popup_body": {
+    "message": "Facebook links you open in Safari are sent straight to the Facebook app.",
+    "description": "The explanation shown in the extension's popup."
   }
 }

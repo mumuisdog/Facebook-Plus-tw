@@ -592,7 +592,8 @@ static NSString *FBPNotifyPushEnvironment(void) {
 + (void)sendTestNotification:(void (^)(NSString *, BOOL))report {
     // Both of these are main-thread reads, and the settings callback below
     // arrives on a queue of its own, so they are taken here.
-    NSString *environment = FBPNotifyPushEnvironment() ?: @"none";
+    NSString *signedEnvironment = FBPNotifyPushEnvironment();
+    NSString *environment = signedEnvironment ?: @"none";
     BOOL registered = UIApplication.sharedApplication.isRegisteredForRemoteNotifications;
 
     UNUserNotificationCenter *centre = UNUserNotificationCenter.currentNotificationCenter;
@@ -604,15 +605,16 @@ static NSString *FBPNotifyPushEnvironment(void) {
         UNAuthorizationStatus status = settings.authorizationStatus;
         if (status != UNAuthorizationStatusAuthorized &&
             status != UNAuthorizationStatusProvisional) {
-            answer(@"iOS does not allow Facebook to show notifications, so nothing was sent.", NO);
+            answer(FBPL(@"notifytest.notAllowed"), NO);
             return;
         }
 
         UNMutableNotificationContent *content = [[UNMutableNotificationContent alloc] init];
         content.title = @"Facebook Plus";
         content.body = [NSString stringWithFormat:
-            @"Test notification. Signed aps-environment: %@. Registered for push: %@.",
-            environment, registered ? @"yes" : @"no"];
+            FBPL(@"notifytest.body"),
+            signedEnvironment ?: FBPL(@"notifytest.none"),
+            registered ? FBPL(@"notifytest.yes") : FBPL(@"notifytest.no")];
         content.sound = UNNotificationSound.defaultSound;
 
         // Five seconds, so the app can be put in the background first: a
@@ -627,12 +629,12 @@ static NSString *FBPNotifyPushEnvironment(void) {
         [centre addNotificationRequest:request withCompletionHandler:^(NSError *error) {
             if (error) {
                 FBPDiagFail(@"notify", @"test notification refused: %@", error.localizedDescription);
-                answer([NSString stringWithFormat:@"iOS refused it: %@", error.localizedDescription], NO);
+                answer([NSString stringWithFormat:FBPL(@"notifytest.failed"), error.localizedDescription], NO);
                 return;
             }
             FBPDiag(@"notify", @"test notification scheduled · aps-environment=%@ registered=%d",
                     environment, registered);
-            answer(@"Sent. Put Facebook in the background to see it arrive in five seconds.", YES);
+            answer(FBPL(@"notifytest.sent"), YES);
         }];
     }];
 }

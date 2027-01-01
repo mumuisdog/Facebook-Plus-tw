@@ -1,0 +1,18 @@
+{
+  "extension_name": {
+    "message": "在 Facebook 中打开",
+    "description": "The display name for the extension."
+  },
+  "extension_description": {
+    "message": "将 Safari 中的 Facebook 链接改由侧载的 Facebook App 打开。",
+    "description": "The extension description."
+  },
+  "popup_title": {
+    "message": "在 Facebook 中打开",
+    "description": "The heading shown in the extension's popup."
+  },
+  "popup_body": {
+    "message": "你在 Safari 中打开的 Facebook 链接会直接改用 Facebook App 打开。",
+    "description": "The explanation shown in the extension's popup."
+  }
+}

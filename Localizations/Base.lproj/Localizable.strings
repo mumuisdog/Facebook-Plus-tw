@@ -180,6 +180,13 @@
 "notifydiag.bundleid.detail" = "A push is addressed to the app's bundle identifier, not to the certificate it was signed with. Facebook pushes to com.facebook.Facebook, so a build installed under an identifier of its own, to sit beside the real app, registers for an address Meta never sends to. Nothing arrives then, however well the rest of this page reads.";
 "notifydiag.out.bundleIdOk" = "This build answers to the identifier Facebook pushes to, so a push can reach it.";
 "notifydiag.out.bundleIdWrong" = "This build was installed under a different identifier, so Facebook's pushes go to the real app and never to this one. Rebuild it without a bundle-id override to receive them.";
+"notifytest.body" = "Test notification. Signed aps-environment: %@. Registered for push: %@.";
+"notifytest.failed" = "iOS refused it: %@";
+"notifytest.no" = "no";
+"notifytest.none" = "none";
+"notifytest.notAllowed" = "iOS does not allow Facebook to show notifications, so nothing was sent.";
+"notifytest.sent" = "Sent. Put Facebook in the background to see it arrive in five seconds.";
+"notifytest.yes" = "yes";
 "reels.hideOverlay.a11y" = "Hide Reel overlay";
 "notifydiag.bridge" = "Session Bridge";
 "notifydiag.bridge.absent" = "Not in the extension";
@@ -276,6 +283,8 @@
 "row.notifunfold.title" = "Full Notifications List";
 "row.notifyexport.desc" = "Save these results as a JSON file";
 "row.notifyexport.title" = "Export Report";
+"row.notifytest.desc" = "Posts one through the app's own notification centre.";
+"row.notifytest.title" = "Send Test Notification";
 "row.nowatchhistory.desc" = "Stops reporting which Reels you watched. Reels you have seen may come back.";
 "row.nowatchhistory.title" = "Do Not Send Watch History";
 "row.startuptab.default" = "Facebook's choice";
